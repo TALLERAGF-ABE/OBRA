@@ -1,0 +1,13 @@
+{
+  "name": "Obra · TALLER AGF",
+  "short_name": "Obra",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFEFD",
+  "theme_color": "#FFFEFD",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

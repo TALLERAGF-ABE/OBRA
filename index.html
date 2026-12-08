@@ -4,45 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Obra · TALLER AGF</title>
-<!-- Acceso a la app de obra con el ícono «A.» (Frank, 7 dic 2026).
-     El iPhone toma el ícono de esta página al «Agregar a pantalla de inicio».
-     Primera visita: se ve esta pantalla y la dirección cambia a ?app=1 (así se guarda el acceso directo).
-     Desde el acceso directo (?app=1): entra directo a la app. -->
+<!-- Acceso a la app de obra con el ícono «A.» (Frank, v2 8 dic 2026).
+     v2: la app se abre DENTRO de esta página (pantalla completa), así el iPhone la trata como app y no la manda a Safari.
+     Necesita la v18.22 de Codigo.gs (permite mostrar la app dentro de otra página).
+     · Desde el ícono de inicio (o con ?app=1): entra directo a la app.
+     · En Safari normal: se ve la «A.», el botón «Abrir la app» y cómo agregarla a la pantalla de inicio. -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Obra">
-<meta name="theme-color" content="#F6F3EE">
+<meta name="theme-color" content="#FFFEFD">
+<link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<script>
-  var APP = 'https://script.google.com/macros/s/AKfycbyD5An6cDouNokJlzm7KdxMG2Mz0o_1J7gyxfbZ0UoK-FUa0lqnG6PsjH3W3OAdX0tI/exec';
-  if (/[?&]app=1/.test(location.search)) location.replace(APP);
-</script>
 <style>
-  :root { --papel: #F6F3EE; --tinta: #231F20; --grafito: #57524D; --almagre: #A8412E; --filete: #E1DBD1; }
+  :root { --papel: #F6F3EE; --hoja: #FFFEFD; --tinta: #231F20; --grafito: #57524D; --filete: #E1DBD1; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; }
-  body { background: var(--papel); color: var(--tinta); font-family: "Inter", -apple-system, system-ui, sans-serif;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+  html, body { margin: 0; height: 100%; background: var(--hoja); }
+  body { color: var(--tinta); font-family: "Inter", -apple-system, system-ui, sans-serif; }
+  /* La app, a pantalla completa */
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: none; background: var(--hoja); }
+  body.dentro { overflow: hidden; position: fixed; inset: 0; }
+  body.dentro #app { display: block; }
+  body.dentro #portada { display: none; }
+  /* Portada (solo en Safari normal) */
+  #portada { min-height: 100%; background: var(--papel); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
   svg { width: 132px; height: auto; display: block; }
   .d { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--grafito); margin-top: 18px; }
   .t { font-size: 13px; letter-spacing: .3em; font-weight: 600; margin-top: 6px; }
-  a.btn { display: block; width: 100%; max-width: 320px; margin-top: 36px; padding: 16px; border-radius: 14px; background: var(--tinta); color: #fff; text-decoration: none; font-size: 17px; font-weight: 500; }
-  .paso { max-width: 320px; margin-top: 28px; font-size: 14px; color: var(--grafito); line-height: 1.5; border-top: 1px solid var(--filete); padding-top: 18px; }
+  button.btn { display: block; width: 100%; max-width: 320px; margin-top: 36px; padding: 16px; border: 0; border-radius: 14px; background: var(--tinta); color: #fff; font: inherit; font-size: 17px; font-weight: 500; }
+  .paso { max-width: 320px; margin-top: 28px; font-size: 14px; color: var(--grafito); line-height: 1.5; border-top: 1px solid var(--filete); padding-top: 18px; text-align: left; }
   .paso b { color: var(--tinta); font-weight: 500; }
+  .paso ol { margin: 6px 0 0; padding-left: 20px; }
 </style>
 </head>
 <body>
-  <svg viewBox="20 30 1960 1545" role="img" aria-label="TALLER AGF">
-    <path fill="#231F20" d="M675 43H1084L1565 1561H1105L1024 1279H521L441 1561H36L311 703H686L607 980H940Z"/>
-    <path fill="#A8412E" d="M1617 1561A173 173 0 0 1 1963 1561Z"/>
-  </svg>
-  <div class="d">App de obra</div>
-  <div class="t">TALLER AGF</div>
-  <a class="btn" href="#" id="abrir">Abrir la app</a>
-  <div class="paso">Para tenerla en tu iPhone con este ícono: toca <b>Compartir</b> (el cuadrito con la flecha) y luego <b>Agregar a pantalla de inicio</b>.</div>
+  <div id="portada">
+    <svg viewBox="20 30 1960 1545" role="img" aria-label="TALLER AGF">
+      <path fill="#231F20" d="M675 43H1084L1565 1561H1105L1024 1279H521L441 1561H36L311 703H686L607 980H940Z"/>
+      <path fill="#A8412E" d="M1617 1561A173 173 0 0 1 1963 1561Z"/>
+    </svg>
+    <div class="d">App de obra</div>
+    <div class="t">TALLER AGF</div>
+    <button class="btn" id="abrir">Abrir la app</button>
+    <div class="paso">Para tenerla en tu iPhone con este ícono:
+      <ol><li>Toca las <b>tres rayitas</b> (o los tres puntitos) junto a la dirección y luego <b>Compartir</b>.</li>
+      <li><b>Agregar a pantalla de inicio</b>, deja prendido <b>Abrir como app web</b> y toca <b>Agregar</b>.</li></ol></div>
+  </div>
+  <iframe id="app" title="App de obra · TALLER AGF" allow="camera; microphone; clipboard-read; clipboard-write; fullscreen; geolocation"></iframe>
 <script>
-  document.getElementById('abrir').href = APP;
-  // La dirección que se guarda en el acceso directo lleva ?app=1: al abrirlo, entra directo a la app
+  var APP = 'https://script.google.com/macros/s/AKfycbyD5An6cDouNokJlzm7KdxMG2Mz0o_1J7gyxfbZ0UoK-FUa0lqnG6PsjH3W3OAdX0tI/exec';
+  function entrar() {
+    var f = document.getElementById('app');
+    if (!f.src) f.src = APP;
+    document.body.className = 'dentro';
+  }
+  var comoApp = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  // El acceso directo se guarda con ?app=1: al abrirlo, entra directo
+  if (comoApp || /[?&]app=1/.test(location.search)) entrar();
   try { history.replaceState(null, '', location.pathname + '?app=1'); } catch (e) {}
+  document.getElementById('abrir').onclick = entrar;
 </script>
 </body>
 </html>
