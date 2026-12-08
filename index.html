@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Obra · TALLER AGF</title>
+<!-- Acceso a la app de obra con el ícono «A.» (Frank, 7 dic 2026).
+     El iPhone toma el ícono de esta página al «Agregar a pantalla de inicio».
+     Primera visita: se ve esta pantalla y la dirección cambia a ?app=1 (así se guarda el acceso directo).
+     Desde el acceso directo (?app=1): entra directo a la app. -->
+<meta name="apple-mobile-web-app-title" content="Obra">
+<meta name="theme-color" content="#F6F3EE">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<script>
+  var APP = 'https://script.google.com/macros/s/AKfycbyD5An6cDouNokJlzm7KdxMG2Mz0o_1J7gyxfbZ0UoK-FUa0lqnG6PsjH3W3OAdX0tI/exec';
+  if (/[?&]app=1/.test(location.search)) location.replace(APP);
+</script>
+<style>
+  :root { --papel: #F6F3EE; --tinta: #231F20; --grafito: #57524D; --almagre: #A8412E; --filete: #E1DBD1; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--papel); color: var(--tinta); font-family: "Inter", -apple-system, system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+  svg { width: 132px; height: auto; display: block; }
+  .d { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--grafito); margin-top: 18px; }
+  .t { font-size: 13px; letter-spacing: .3em; font-weight: 600; margin-top: 6px; }
+  a.btn { display: block; width: 100%; max-width: 320px; margin-top: 36px; padding: 16px; border-radius: 14px; background: var(--tinta); color: #fff; text-decoration: none; font-size: 17px; font-weight: 500; }
+  .paso { max-width: 320px; margin-top: 28px; font-size: 14px; color: var(--grafito); line-height: 1.5; border-top: 1px solid var(--filete); padding-top: 18px; }
+  .paso b { color: var(--tinta); font-weight: 500; }
+</style>
+</head>
+<body>
+  <svg viewBox="20 30 1960 1545" role="img" aria-label="TALLER AGF">
+    <path fill="#231F20" d="M675 43H1084L1565 1561H1105L1024 1279H521L441 1561H36L311 703H686L607 980H940Z"/>
+    <path fill="#A8412E" d="M1617 1561A173 173 0 0 1 1963 1561Z"/>
+  </svg>
+  <div class="d">App de obra</div>
+  <div class="t">TALLER AGF</div>
+  <a class="btn" href="#" id="abrir">Abrir la app</a>
+  <div class="paso">Para tenerla en tu iPhone con este ícono: toca <b>Compartir</b> (el cuadrito con la flecha) y luego <b>Agregar a pantalla de inicio</b>.</div>
+<script>
+  document.getElementById('abrir').href = APP;
+  // La dirección que se guarda en el acceso directo lleva ?app=1: al abrirlo, entra directo a la app
+  try { history.replaceState(null, '', location.pathname + '?app=1'); } catch (e) {}
+</script>
+</body>
+</html>
